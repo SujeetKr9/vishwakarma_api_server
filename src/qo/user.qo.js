@@ -1242,3 +1242,26 @@ exports.updateUserPlanAdminQO = async (json, planDetails, paymentDetails, remain
         });
     })
 }
+exports.getSingleProfile = async (json) => {
+    return new Promise((resolve, reject) => {
+        var qry = `SELECT a.profile_id, a.first_name, a.last_name, a.height, a.profile_picture_name, a.status,
+        b.name as city_name, c.name as state_name
+        FROM matrimonial as a
+        LEFT JOIN cities as b ON b.id = a.living_in_city_id
+        LEFT JOIN states as c ON c.id = b.state_id
+        WHERE a.profile_id = ?;`;
+        conn.query(qry, [json.profile_id], (err, result) => {
+            if (!err) {
+                if (result.length >= 1) {
+                    resolve(result[0]);
+                } else {
+                    reject("profile_id not exist !");
+                }
+
+            } else {
+                console.log(err);
+                reject("Email not exist !");
+            }
+        });
+    })
+}

@@ -167,7 +167,13 @@ exports.profileDetailsService2 = async (json, callback) => {
         //  callback({ code: 500, msg: err })
     })
 
-
+    let profile_view_count = 0;
+    await profileQO.getProfileViewCountQO(json).then(async resultPV => {
+        
+        profile_view_count = resultPV.unique_viewers
+    }).catch(err => {
+        //  callback({ code: 500, msg: err })
+    })
     await profileQO.profileCountQO(json).then(async resultC => {
         await profileQO.profileDetailsQO(json).then(result => {
             callback({
@@ -179,7 +185,8 @@ exports.profileDetailsService2 = async (json, callback) => {
                 shortlist: shortlistData,
                 data: result,
                 user_plan: userPlan,
-                contact_data: contactDetails
+                contact_data: contactDetails,
+                profile_view_count: profile_view_count
             })
         }).catch(err => {
             callback({ code: 500, msg: err })

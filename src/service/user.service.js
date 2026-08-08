@@ -710,7 +710,167 @@ exports.sendNotificationSingleService = async (json, callback) => {
     callback({ code: 200, msg: "Notification sent successfully" })
 
 }
+exports.sendNotificationProfileService = async (json, callback) => {
+    console.log("JSON", json);
 
+    if (json.profile_id !== null && json.profile_id !== undefined) {
+
+        // FETCH PROFILE
+        const result = await userQO.getSingleProfile(json);
+
+        console.log("PROFILE RESULT", result);
+
+        let status = result.status;
+
+        if (status.toLowerCase() !== "active") {
+            return callback({
+                code: 500,
+                msg: "Profile is not active"
+            });
+        }
+
+        let image_base_url = `https://vishwakarmarishtey.com:4014/public/uploads/`;
+
+
+        let profile_id = json.profile_id;
+
+        let first_name = result.first_name;
+        let last_name = result.last_name;
+        let height = result.height;
+        let profile_picture_name = result.profile_picture_name;
+        let city_name = result.city_name;
+        let state_name = result.state_name;
+
+        let title =
+            "Meet - " +
+            first_name +
+            " " +
+            last_name +
+            " (VR - " +
+            profile_id +
+            ")";
+
+        let desc =
+            height + ", " + city_name + " " + state_name;
+
+        let image_url =
+            image_base_url + profile_picture_name;
+
+        console.log("title", title);
+        console.log("desc", desc);
+        console.log("image_url", image_url);
+
+        // SEND NOTIFICATION
+        utils.sendProfileNotificationAll(
+            title,
+            desc,
+            "profile_view",
+            image_url,
+            profile_id,
+            (result) => { });
+
+        callback({ code: 200, msg: "Notification sent successfully" })
+
+    } else {
+
+        callback({
+            code: 400,
+            msg: "Profile id missing"
+        });
+    }
+
+
+
+
+}
+exports.sendNotificationProfileSingleService = async (json, callback) => {
+    try {
+
+        console.log("JSON", json);
+
+        if (json.profile_id !== null && json.profile_id !== undefined) {
+
+            // FETCH PROFILE
+            const result = await userQO.getSingleProfile(json);
+
+            console.log("PROFILE RESULT", result);
+
+            let status = result.status;
+
+            if (status.toLowerCase() !== "active") {
+                return callback({
+                    code: 500,
+                    msg: "Profile is not active"
+                });
+            }
+
+            let image_base_url = `https://vishwakarmarishtey.com:4014/public/uploads/`;
+
+
+            let profile_id = json.profile_id;
+
+            let first_name = result.first_name;
+            let last_name = result.last_name;
+            let height = result.height;
+            let profile_picture_name = result.profile_picture_name;
+            let city_name = result.city_name;
+            let state_name = result.state_name;
+
+            let title =
+                "Meet - " +
+                first_name +
+                " " +
+                last_name +
+                " (VR - " +
+                profile_id +
+                ")";
+
+            let desc =
+                height + ", " + city_name + " " + state_name;
+
+            let image_url =
+                image_base_url + profile_picture_name;
+
+            console.log("title", title);
+            console.log("desc", desc);
+            console.log("image_url", image_url);
+
+            // SEND NOTIFICATION
+            utils.sendNotificationSingle2(
+                json.token,
+                title,
+                desc,
+                "profile_view",
+                image_url,
+                profile_id,
+                (result) => {
+                    console.log("Notification Result", result);
+                }
+            );
+
+            callback({
+                code: 200,
+                msg: "Notification sent successfully"
+            });
+
+        } else {
+
+            callback({
+                code: 400,
+                msg: "Profile id missing"
+            });
+        }
+
+    } catch (err) {
+
+        console.log("ERROR", err);
+
+        callback({
+            code: 500,
+            msg: err.message || err
+        });
+    }
+};
 exports.getCitiesIdsService = async (json, callback) => {
     console.log("JSON", json);
     await userQO.getStateIdsQO(json).then(async result => {

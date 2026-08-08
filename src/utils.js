@@ -263,6 +263,96 @@ var sendNotificationSingleOld = (token, title, body, type, image, callback) => {
     callback(true);
 }
 
+var sendProfileNotificationAll = (title, body, type, image, profile_id, callback) => {
+    console.log("sendNotification");
+
+    if (!firebase.apps.length) {
+        firebase.initializeApp({
+            credential: firebase.credential.cert(serviceAccount),
+            //  databaseURL: "https://gahoisathi-8b14e.firebaseio.com"
+        });
+    }
+
+    const payload = {
+        /* notification: {
+            title: 'Notification Title',
+            body: "body",
+        }, */
+
+        data: {  //you can send only notification or only data(or include both)
+            title: title,
+            body: body,
+            type: type,
+            image: image,
+            profile_id: profile_id
+        },
+        topic: 'all'
+    };
+
+    const options = {
+        priority: 'high',
+        timeToLive: 60 * 60 * 24, // 1 day
+    };
+
+    firebase.messaging().send(payload)
+        .then(response => {
+            console.log("Firebase Sucess", response.results);
+            callback(true)
+
+        })
+        .catch(error => {
+            console.log("Firebase error", error);
+            callback(false)
+        });
+
+}
+
+const sendNotificationSingle2 = (
+    firebaseToken,
+    title,
+    body,
+    type,
+    image,
+    profile_id,
+    callback
+) => {
+
+    if (!firebaseToken) {
+        console.error("Invalid firebase token");
+        return callback(false);
+    }
+
+    const message = {
+        token: firebaseToken,
+        data: {
+            title: String(title ?? ""),
+            body: String(body ?? ""),
+            type: String(type ?? ""),
+            image: String(image ?? ""),
+            profile_id : String(profile_id ?? "")
+        },
+        android: {
+            priority: "high",
+        },
+        apns: {
+            headers: {
+                "apns-priority": "10",
+            },
+        },
+    };
+
+    admin.messaging().send(message)
+        .then(response => {
+            console.log("Firebase Success:", response);
+            callback(true);
+        })
+        .catch(error => {
+            console.error("Firebase Error:", error.message);
+            callback(false);
+        });
+};
+
+
 const matrimonial = `
 profile_id, 
 first_name, 
@@ -377,6 +467,8 @@ module.exports = {
     sendSMS,
     sendEmail,
     sendNotificationAll,
+    sendProfileNotificationAll,
+    sendNotificationSingle2,
     matrimonial,
     matrimonial2
 }

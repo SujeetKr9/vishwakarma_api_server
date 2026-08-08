@@ -15,6 +15,7 @@ var registration = require('./src/routes/registration.route');
 var profile = require('./src/routes/profile.route');
 var user = require('./src/routes/user.route');
 var payment = require('./src/routes/payment.route');
+var pPayment = require('./src/routes/phonepe.payment.route');
 
 var app = express();
 app.use(cors());
@@ -42,6 +43,7 @@ app.use('/registration', registration);
 app.use('/profile', profile);
 app.use('/user', user);
 app.use('/payment', payment);
+app.use('/payment', pPayment);
 
 //app.use(bodyParser.json());
 //app.use(bodyParser.urlencoded({ extended: true }));

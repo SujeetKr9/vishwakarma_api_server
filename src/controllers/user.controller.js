@@ -1148,7 +1148,20 @@ exports.sendNotificationSingle = (req, res) => {
     //     res.send({ code: 401, msg: "Please check authorization!" })
     // }
 }
-
+exports.sendNotificationProfile = (req, res) => {
+    // if (req.get('Authorization') == 'S$hfy37493#he@6eh$hf7Fkje@484ukjDWKJ@jk#87$8$87#') {
+    userService.sendNotificationProfileService(req.body, (result) => { res.send(result) });
+    // } else {
+    //     res.send({ code: 401, msg: "Please check authorization!" })
+    // }
+}
+exports.sendNotificationProfileSingle = (req, res) => {
+    // if (req.get('Authorization') == 'S$hfy37493#he@6eh$hf7Fkje@484ukjDWKJ@jk#87$8$87#') {
+    userService.sendNotificationProfileSingleService(req.body, (result) => { res.send(result) });
+    // } else {
+    //     res.send({ code: 401, msg: "Please check authorization!" })
+    // }
+}
 exports.getCitiesIds = (req, res) => {
     // if (req.get('Authorization') == 'S$hfy37493#he@6eh$hf7Fkje@484ukjDWKJ@jk#87$8$87#') {
     userService.getCitiesIdsService(req.body, (result) => { res.send(result) });

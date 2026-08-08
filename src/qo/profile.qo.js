@@ -777,3 +777,22 @@ exports.profileDetailsNotiQO = async (sent_by_profile_id) => {
         });
     })
 }
+exports.getProfileViewCountQO = async (json) => {
+    return new Promise((resolve, reject) => {
+        var qry = `SELECT COUNT(DISTINCT viewer_profile_id) AS unique_viewers FROM views WHERE viewed_profile_id = ?;
+`;
+        conn.query(qry, [json.profile_id], (err, result) => {
+            if (!err) {
+                if (result.length >= 1) {
+                    resolve(result[0]);
+                } else {
+                    reject("No profiles");
+                }
+
+            } else {
+                console.log(err);
+                reject("No profiles");
+            }
+        });
+    })
+}

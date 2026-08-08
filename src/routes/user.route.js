@@ -49,6 +49,8 @@ router.post('/forgot_password', token.checkToken, userC.forgotPassword);
 
 router.post('/send_notification_to_all', token.checkToken, userC.sendNotificationAll);
 router.post('/send_notification_single', token.checkToken, userC.sendNotificationSingle);
+router.post('/send_notification_profile', token.checkToken, userC.sendNotificationProfile);
+router.post('/send_notification_profile_single', token.checkToken, userC.sendNotificationProfileSingle);
 
 router.post('/get_all_city_ids', token.checkToken, userC.getCitiesIds);
 
